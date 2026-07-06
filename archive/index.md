@@ -2,6 +2,7 @@
 layout: page
 title: 'Archive'
 title-chn: '归档'
+nav_id: archive
 ---
 
 <span class="eng">The Bear Resort was not built in one day. Hence, through our progress of development, many designs are no longer compatible. Thus, we compile them here.</span>
@@ -18,6 +19,14 @@ title-chn: '归档'
 
 - [<span class="eng">Old Page Archive</span><span class="chn">老的网址</span>](https://sites.google.com/view/bear-resort/home)
 - [<span class="eng">Older Page Archive</span><span class="chn">更老的网址</span>](https://livejohnshopkins.sharepoint.com/sites/mathland/bear_resort)
+
+## <span class="eng">Sister Sites</span><span class="chn">姊妹站点</span>
+
+<span class="eng">These web apps are maintained as separate repositories under the Bear-Resort GitHub organization and deployed to their own GitHub Pages URLs.</span>
+
+<span class="chn">以下网页应用作为独立仓库维护于 Bear-Resort GitHub 组织下，并部署在各自的 GitHub Pages 地址。</span>
+
+{% include sister-sites-list.html %}
 
 <!-- ## Other Bear Resort Associates <br> 小熊樂園其他
 - [Seminars 组会](/Seminars/F24.html)

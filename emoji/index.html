@@ -1,0 +1,298 @@
+---
+layout: default
+title: 'Emoji'
+title-chn: '表情包'
+---
+
+<div class="emoji-page">
+  <style>
+    .emoji-page {
+      --leather-dark: #3d2817;
+      --leather-mid: #5c3d1e;
+      --leather-light: #7a5230;
+      --parchment: #f4e4c1;
+      --parchment-mid: #edd9b0;
+      --gold: #c9a227;
+      --gold-light: #e8c84a;
+      --ink: #2a1a0a;
+      --ink-muted: #5a4020;
+      --slot-border: #8b6914;
+      --book-border: #1a0f06;
+      --book-shadow: rgba(0, 0, 0, 0.45);
+      --dash-color: rgba(139, 105, 20, 0.35);
+      --theme-transition: background 0.45s ease, color 0.45s ease, border-color 0.45s ease;
+
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      font-family: var(--font-family);
+    }
+
+    .night-theme .emoji-page {
+      --leather-dark: #100a04;
+      --leather-mid: #1c1208;
+      --leather-light: #2a1a0c;
+      --parchment: #2a2318;
+      --parchment-mid: #221c14;
+      --gold: #a88620;
+      --gold-light: #d4ad38;
+      --ink: #ebe2cf;
+      --ink-muted: #c4a870;
+      --slot-border: #6a5020;
+      --book-border: #080504;
+      --book-shadow: rgba(0, 0, 0, 0.65);
+      --dash-color: rgba(201, 162, 39, 0.22);
+    }
+
+    .emoji-book {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: linear-gradient(160deg, var(--leather-light) 0%, var(--leather-dark) 55%, var(--book-border) 100%);
+      border: 4px solid var(--book-border);
+      border-radius: 16px;
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.15),
+        0 8px 24px var(--book-shadow);
+      padding: 10px;
+    }
+
+    .emoji-title {
+      flex-shrink: 0;
+      text-align: center;
+      padding: 12px 16px 8px;
+      background: linear-gradient(180deg, var(--parchment) 0%, #e8d4a8 100%);
+      border: 3px solid var(--gold);
+      border-radius: 10px 10px 0 0;
+      transition: var(--theme-transition);
+    }
+
+    .emoji-title h1 {
+      margin: 0 0 4px;
+      font-size: 1.35rem;
+      color: var(--ink);
+    }
+
+    .emoji-title p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    .emoji-body {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(140px, 280px) minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+      align-items: stretch;
+      background: linear-gradient(180deg, var(--parchment) 0%, var(--parchment-mid) 100%);
+      border: 3px solid var(--gold);
+      border-radius: 0 0 10px 10px;
+      overflow: hidden;
+      transition: var(--theme-transition);
+    }
+
+    .deck-list-panel {
+      padding: 10px;
+      border-right: 2px dashed var(--dash-color);
+      overflow-x: hidden;
+      overflow-y: auto;
+      min-height: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .deck-row {
+      flex-shrink: 0;
+      width: 100%;
+      padding: 6px;
+      border: 3px solid var(--slot-border);
+      border-radius: 10px;
+      background: linear-gradient(145deg, #d4bc8a 0%, #c4a870 100%);
+      cursor: pointer;
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.2),
+        0 2px 4px rgba(0, 0, 0, 0.18);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+
+    .night-theme .deck-row {
+      background: linear-gradient(145deg, #342a1c 0%, #261e14 100%);
+    }
+
+    .deck-row:hover {
+      transform: scale(1.02);
+      border-color: var(--gold-light);
+    }
+
+    .deck-row.selected {
+      border-color: var(--gold-light);
+      box-shadow:
+        0 0 0 2px var(--gold),
+        0 0 12px rgba(201, 162, 39, 0.45);
+      transform: scale(1.03);
+    }
+
+    .deck-row img {
+      width: 100%;
+      height: auto;
+      max-height: 72px;
+      object-fit: contain;
+      display: block;
+      margin: 0;
+      border-radius: 6px;
+    }
+
+    .deck-detail-panel {
+      padding: 16px 18px;
+      overflow-x: hidden;
+      overflow-y: auto;
+      min-height: 0;
+      height: 100%;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .deck-detail {
+      animation: emojiFadeIn 0.2s ease;
+    }
+
+    @keyframes emojiFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .deck-detail-title {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      color: var(--ink);
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    .deck-detail-intro {
+      margin: 0 0 12px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .deck-detail-author {
+      margin: 0 0 16px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .deck-download-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .deck-download-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .deck-qr {
+      width: 200px;
+      height: 200px;
+      object-fit: contain;
+      border: 4px solid var(--gold);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      background: #fff;
+      margin: 0;
+    }
+
+    .deck-download-link {
+      display: inline-block;
+      padding: 0.45rem 1.25rem;
+      border-radius: 999px;
+      background: linear-gradient(to bottom, var(--secondary-color) 0%, var(--secondary-light) 100%);
+      color: var(--main-color);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: 1px solid var(--secondary-light);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .deck-download-link:hover {
+      filter: brightness(1.05);
+    }
+
+    @media (max-width: 720px) {
+      .emoji-body {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(120px, 34vh) minmax(0, 1fr);
+      }
+
+      .deck-list-panel {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        border-right: none;
+        border-bottom: 2px dashed var(--dash-color);
+        height: 100%;
+      }
+
+      .deck-row {
+        flex: 0 0 min(220px, 70vw);
+      }
+    }
+  </style>
+
+  <div class="emoji-book">
+    <header class="emoji-title">
+      <h1><span class="eng">Emoji</span><span class="chn">表情包</span></h1>
+      <p>
+        <span class="eng">Sticker decks from Bear Resort — pick a season on the left.</span>
+        <span class="chn">小熊樂園表情包系列 — 在左侧选择一季。</span>
+      </p>
+    </header>
+
+    <div class="emoji-body">
+      <section class="deck-list-panel" id="deckList" aria-label="Sticker decks">
+        {% for deck in site.data.emoji-decks %}
+          <button
+            class="deck-row{% if forloop.first %} selected{% endif %}"
+            type="button"
+            data-id="{{ deck.id }}"
+            aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+          >
+            <img src="{{ deck.banner }}" alt="{{ deck.name_eng }}" />
+          </button>
+        {% endfor %}
+      </section>
+
+      <section class="deck-detail-panel" aria-label="Deck details">
+        <div class="deck-detail visible" id="deckDetail"></div>
+      </section>
+    </div>
+  </div>
+
+  <script id="emoji-decks-data" type="application/json">{{ site.data.emoji-decks | jsonify }}</script>
+  <script type="module" src="./main.js"></script>
+</div>

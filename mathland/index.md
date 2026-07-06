@@ -2,6 +2,8 @@
 layout: page
 title: 'Mathland'
 title-chn: '数学之境'
+nav_id: mathland
+mathjax: true
 ---
 
 <span class="eng">One can interpret _mathland_ as the educational department of the Bear Resort given its roots from **mathland**. Bear Resort values highly-selective individuals who have exceptional abilities in all fields.</span>

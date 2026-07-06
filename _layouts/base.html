@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    {% include head.html %}
+  </head>
+  <body class="day-theme"{% if page.nav_id %} data-nav-id="{{ page.nav_id }}"{% endif %}>
+    {% include scripts-head-modules.html %}
+    {{ content }}
+    {% include result-modal.html %}
+    {% include scripts-core.html %}
+    {% if page.forge %}{% include scripts-auth.html %}{% endif %}
+    {% if page.mathjax %}{% include scripts-mathjax.html %}{% endif %}
+    {% if page.textarea %}
+    <script src="{{ site.baseurl }}/assets/js/textarea.js"></script>
+    {% endif %}
+  </body>
+</html>

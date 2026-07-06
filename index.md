@@ -2,6 +2,7 @@
 layout: page
 title: 'Home'
 title-chn: '主页'
+nav_id: home
 ---
 
 # <span class="eng">Welcome to Bear Resort!</span> <span class="chn">欢迎来到小熊樂園!</span>
@@ -18,4 +19,4 @@ title-chn: '主页'
 
 <span class="chn">自建立伊始，小熊樂園便是许多生灵的栖息之所。看看谁是我们的成员吧。</span>
 
-# <button onclick="window.open('/chars/index.html', '_blank')"> <span class="eng">Bear Resort Register</span> <span class="chn">小熊樂園花名册</span> </button>
+# <button onclick="window.open('/chars/index.html', '_blank')"> <span class="eng">Bear Resort Register</span> <span class="chn">小熊樂園花名册</span> </button> <button onclick="window.open('/emoji/', '_blank')"> <span class="eng">Emoji</span> <span class="chn">表情包</span> </button>

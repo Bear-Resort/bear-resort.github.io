@@ -2,6 +2,7 @@
 layout: page
 title: 'Legal'
 title-chn: '法务部'
+nav_id: legal
 ---
 
 <span class="eng">The <i>legal</i> department deals with the legitimate and court stuffs inside the Bear Resort.</span>

@@ -1,0 +1,21 @@
+<div class="sister-sites-grid">
+  {% for site_entry in site.data.sister-sites %}
+    <a class="sister-site-card" href="{{ site_entry.href }}" target="_blank" rel="noopener">
+      <div class="skeuo-card">
+        <img
+          class="sister-site-icon img-shadow"
+          src="{{ site.baseurl }}{{ site_entry.icon }}"
+          alt=""
+        />
+        <p class="sister-site-name">
+          <span class="eng">{{ site_entry.name_eng }}</span
+          ><span class="chn">{{ site_entry.name_chn }}</span>
+        </p>
+        <p class="sister-site-desc">
+          <span class="eng">{{ site_entry.desc_eng }}</span
+          ><span class="chn">{{ site_entry.desc_chn }}</span>
+        </p>
+      </div>
+    </a>
+  {% endfor %}
+</div>

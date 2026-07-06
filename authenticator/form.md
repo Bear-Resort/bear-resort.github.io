@@ -1,5 +1,6 @@
 ---
 title: 'Private Form'
+forge: true
 ---
 
 <div style="text-align: center">

@@ -1,0 +1,36 @@
+{% comment %}
+  Renders an app row. Pass `app` with keys from apps.yml or sister-sites.yml.
+{% endcomment %}
+<div class="app-row" data-category="{{ app.category }}">
+  <div class="app-row-info">
+    {% if app.icon_type == 'frame' %}
+      <span class="app-icon-frame"
+        ><img
+          class="app-icon app-icon-photo"
+          src="{% if app.icon contains 'http' %}{{ app.icon }}{% else %}{{ site.baseurl }}{{ app.icon }}{% endif %}"
+          alt="{{ app.name_eng }}"
+      /></span>
+    {% else %}
+      <img
+        class="app-icon"
+        src="{% if app.icon contains 'http' %}{{ app.icon }}{% else %}{{ site.baseurl }}{{ app.icon }}{% endif %}"
+        alt="{{ app.name_eng }}"
+      />
+    {% endif %}
+    <div class="app-text">
+      <div class="app-name">
+        <span class="eng">{{ app.name_eng }}</span><span class="chn">{{ app.name_chn }}</span>
+      </div>
+      <p class="app-desc">
+        <span class="eng">{{ app.desc_eng }}</span><span class="chn">{{ app.desc_chn }}</span>
+      </p>
+    </div>
+  </div>
+  <a
+    class="app-open{% if app.category == 'sister' %} external-link{% endif %}"
+    href="{% if app.category == 'sister' %}{{ app.href }}{% else %}{{ site.baseurl }}{{ app.href }}{% endif %}"
+    target="_blank"
+    rel="noopener"
+    ><span class="eng">Open</span><span class="chn">打开</span></a
+  >
+</div>

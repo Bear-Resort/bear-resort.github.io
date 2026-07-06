@@ -1,114 +1,13 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{{ page.title }}</title>
-    <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/variable.css" />
-    <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/style.css" />
-    <link rel="shortcut icon" href="{{ site.baseurl }}/logos/favicon.png" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Merriweather&display=swap"
-      rel="stylesheet"
-    />
-  </head>
+---
+layout: base
+---
+{% include nav-corner.html %}
 
-  <style>
-    #content img:not(.app-icon):not(.meme-image) {
-      max-width: 100%;
-      height: auto;
-      display: block;
-      margin-left: auto;
-      margin-right: auto;
-    }
+<a href="{{ site.baseurl }}/log-in/" id="login">Log in</a>
 
-    .topnav.topnav-corner {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      right: auto;
-      width: auto;
-      margin: 0;
-      max-height: none;
-      overflow: visible;
-    }
+<div id="content" style="text-align: left">
+  {{ content }}
+</div>
 
-    .topnav.topnav-corner a {
-      padding: 4px 8px;
-    }
-
-    body:has(.topnav-corner) #login {
-      top: 0;
-      right: 3px;
-      border-radius: 10px;
-    }
-
-    body:has(.topnav-corner) #day-night {
-      bottom: 0;
-      left: 3px;
-      border-radius: 10px;
-    }
-
-    body:has(.topnav-corner) #lang {
-      bottom: 0;
-      right: 3px;
-      border-radius: 10px;
-    }
-
-    body:has(.topnav-corner) #content {
-      box-sizing: border-box;
-      padding: 56px 52px 52px;
-      max-width: 100%;
-    }
-  </style>
-
-  <body class="day-theme">
-    <script type="module" src="{{ site.baseurl }}/assets/js/cookie.js"></script>
-    <script type="module" src="{{ site.baseurl }}/assets/js/lang.js"></script>
-    <script type="module" src="{{ site.baseurl }}/assets/js/day-night.js"></script>
-    <div class="topnav topnav-corner">
-      <img
-        src="{{ site.baseurl }}/logos/default-bear.gif"
-        width="25"
-        height="25"
-        style="vertical-align: middle; display: inline-block"
-      />
-      <a href="{{ site.baseurl }}/index.html" id="home">
-        <span class="eng">Bear Resort</span><span class="chn">小熊樂園</span>
-      </a>
-    </div>
-
-    <a href="{{ site.baseurl }}/log-in/" id="login">Log in</a>
-
-    <div id="content" style="text-align: left">
-      <script src="{{ site.baseurl }}/assets/js/forge.js"></script>
-      <script src="{{ site.baseurl }}/assets/js/prsa.js"></script>
-      <script type="module" src="{{ site.baseurl }}/assets/js/login.js"></script>
-
-      {{ content }}
-    </div>
-
-    <div id="day-night">🌞</div>
-    <div id="lang">Eng</div>
-
-    <div id="result-modal" style="display: none">
-      <div id="result-box">
-        <div id="result-text"></div>
-        <button id="close-modal-btn">×</button>
-      </div>
-    </div>
-
-    <script src="{{ site.baseurl }}/assets/js/link.js"></script>
-    <script src="{{ site.baseurl }}/assets/js/alert.js"></script>
-
-    <script src="{{ site.baseurl }}/assets/js/listener.js"></script>
-
-    <script
-      type="text/javascript"
-      async
-      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"
-    ></script>
-
-    <script src="{{ site.baseurl }}/assets/js/textarea.js"></script>
-  </body>
-</html>
+<div id="day-night">🌞</div>
+<div id="lang">Eng</div>

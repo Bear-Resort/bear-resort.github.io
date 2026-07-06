@@ -2,6 +2,8 @@
 layout: page
 title: 'Fans Only'
 title-chn: '粉丝专享'
+nav_id: fans-only
+forge: true
 ---
 
 <span class="eng">Are you a fan of Bear Resort? Bear Resort is now offering exclusive contents for our fans! Register to become a fan today by contacting us!</span>

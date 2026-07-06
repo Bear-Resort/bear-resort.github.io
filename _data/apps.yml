@@ -1,0 +1,149 @@
+- id: timer
+  name_eng: Timer
+  name_chn: 计时器
+  desc_eng: Ready, Set, Countdown
+  desc_chn: 倒计时，启动
+  href: /timer/
+  icon: /timer/begin.gif
+  icon_type: frame
+  category: onsite
+
+- id: opportunities
+  name_eng: Opportunities
+  name_chn: 机会看板
+  desc_eng: Hackathons and tools to try
+  desc_chn: 黑客松和工具推荐
+  href: /opportunities/
+  icon: /apps/icons/opportunities.svg
+  icon_type: svg
+  category: onsite
+
+- id: turntable
+  name_eng: "Mathy's Turntable"
+  name_chn: 数数的大转盘
+  desc_eng: Randomly determine fate
+  desc_chn: 随机决定命运
+  href: /turntable/
+  icon: /turntable/img.gif
+  icon_type: frame
+  category: onsite
+
+- id: rand-cr
+  name_eng: CR Random Drawer
+  name_chn: 皇室抽卡器
+  desc_eng: Randomly draw a card from Clash Royale
+  desc_chn: 从皇室战争卡池抽卡
+  href: /rand_cr/
+  icon: https://raw.githubusercontent.com/RoyaleAPI/cr-api-assets/refs/heads/master/cards-150/wizard.png
+  icon_type: frame
+  category: onsite
+
+- id: penguin-emoji
+  name_eng: Penguin Emoji
+  name_chn: 企鹅表情包
+  desc_eng: Generate penguin emoji
+  desc_chn: 生成随机企鹅表情包
+  href: /penguin_emoji/
+  icon: /penguin_emoji/images/magnifying.svg
+  icon_type: svg
+  category: onsite
+
+- id: failure-test
+  name_eng: Failure Test
+  name_chn: 废物测试
+  desc_eng: Test how failure you are
+  desc_chn: 看看你有多废物
+  href: /failure_test/failure_test.html
+  icon: /failure_test/no.png
+  icon_type: frame
+  category: onsite
+
+- id: grade-calculator
+  name_eng: Grade Calculator
+  name_chn: 成绩计算器
+  desc_eng: Compute grades needed to pass
+  desc_chn: 算多少分可以通过
+  href: /grade-calculator/
+  icon: /apps/icons/grade-calculator.svg
+  icon_type: svg
+  category: onsite
+
+- id: tic-tac-toe
+  name_eng: Tic-Tac-Toe
+  name_chn: 井字棋
+  desc_eng: Play tic-tac-toe with the computer
+  desc_chn: 与电脑玩儿井字棋
+  href: /tic-tac-toe/
+  icon: /apps/icons/tic-tac-toe.svg
+  icon_type: svg
+  category: onsite
+
+- id: draw-it
+  name_eng: Draw It
+  name_chn: 画板
+  desc_eng: Pixel art generator
+  desc_chn: 生成像素艺术
+  href: /canva/
+  icon: /apps/icons/draw-it.svg
+  icon_type: svg
+  category: onsite
+
+- id: pinyin
+  name_eng: Pinyin
+  name_chn: 拼音
+  desc_eng: Add pinyin to Chinese text
+  desc_chn: 给中文加拼音
+  href: /pinyin/
+  icon: /apps/icons/pinyin.svg
+  icon_type: svg
+  category: onsite
+
+- id: chars
+  name_eng: Bear Resort Register
+  name_chn: 小熊樂園花名册
+  desc_eng: Almanac of all resort members
+  desc_chn: 乐园成员花名册图鉴
+  href: /chars/
+  icon: /chars/beary.png
+  icon_type: frame
+  category: onsite
+
+- id: bear-rush
+  name_eng: Bear Rush
+  name_chn: 小熊快跑
+  desc_eng: Bear rush game
+  desc_chn: 小熊快跑游戏
+  href: /bear-rush-new/
+  icon: /bear-rush-new/img/beary/run-1.png
+  icon_type: frame
+  category: onsite
+
+- id: lor
+  name_eng: LOR Simulator
+  name_chn: 推荐信模拟器
+  desc_eng: Simulate a letter of recommendation
+  desc_chn: 模拟推荐信
+  href: /rec/
+  icon: /apps/icons/lor.svg
+  icon_type: svg
+  category: onsite
+
+- id: gaokao-sim
+  name_eng: Gaokao Simulator
+  name_chn: 高考模拟器
+  desc_eng: Fake your gaokao score slip
+  desc_chn: 自定义高考成绩单
+  href: /gaokao-sim/
+  icon: /apps/icons/gaokao.svg
+  icon_type: svg
+  category: onsite
+
+- id: led-badge
+  name_eng: LED Name Badge
+  name_chn: LED 名牌
+  desc_eng: Create LED-style scrolling badge text
+  desc_chn: 生成 LED 滚动名牌文字
+  href: /led/
+  icon: /apps/icons/led-badge.svg
+  icon_type: svg
+  category: onsite

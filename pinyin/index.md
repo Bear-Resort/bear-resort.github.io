@@ -1,6 +1,7 @@
 ---
 title: 'Pinyin Converter'
 title-chn: '拼音转换器'
+textarea: true
 ---
 
 <style>

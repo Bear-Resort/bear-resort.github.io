@@ -1,0 +1,69 @@
+- id: brody-bro
+  name_eng: Brody Bro
+  name_chn: Brody Bro
+  desc_eng: 'Web game: You are NOT my Brody Bro.'
+  desc_chn: 网页游戏：你不是我的 Brody Bro。
+  href: https://bear-resort.github.io/Brody-Bro/
+  repo: https://github.com/Bear-Resort/Brody-Bro
+  icon: /logos/default-bear.gif
+  category: sister
+
+- id: religion
+  name_eng: Bear Religion
+  name_chn: 小熊宗教
+  desc_eng: Holy texts for Bear Resort religion based on the Bear King
+  desc_chn: 基于熊王的乐园宗教圣典
+  href: https://bear-resort.github.io/religion/
+  repo: https://github.com/Bear-Resort/religion
+  icon: /logos/default-bear.gif
+  category: sister
+
+- id: attention-training
+  name_eng: Attention Training
+  name_chn: 注意力训练
+  desc_eng: Training your attention for ML
+  desc_chn: 机器学习注意力训练
+  href: https://bear-resort.github.io/attention-training/
+  repo: https://github.com/Bear-Resort/attention-training
+  icon: /logos/default-bear.gif
+  category: sister
+
+- id: chinese-identifier
+  name_eng: Chinese Identifier
+  name_chn: 中文识别器
+  desc_eng: Identify if an individual recognizes Chinese characters
+  desc_chn: 识别个人是否认识汉字
+  href: https://bear-resort.github.io/Chinese-Identifier/
+  repo: https://github.com/Bear-Resort/Chinese-Identifier
+  icon: /logos/default-bear.gif
+  category: sister
+
+- id: number-finder
+  name_eng: Number Finder
+  name_chn: 数字查找器
+  desc_eng: Finding numbers from a screen full of numbers
+  desc_chn: 从满屏数字中找出目标数字
+  href: https://bear-resort.github.io/Number-Finder/
+  repo: https://github.com/Bear-Resort/Number-Finder
+  icon: /logos/default-bear.gif
+  category: sister
+
+- id: quick-slides
+  name_eng: Quick Slides
+  name_chn: 快速幻灯片
+  desc_eng: Quick slide presentations from markdown
+  desc_chn: 从 Markdown 快速生成幻灯片
+  href: https://bear-resort.github.io/quick-slides/
+  repo: https://github.com/Bear-Resort/quick-slides
+  icon: /logos/default-bear.gif
+  category: sister
+
+- id: homomorphism-convergence
+  name_eng: Homomorphism Convergence
+  name_chn: 同态收敛
+  desc_eng: Math trial webpage with React
+  desc_chn: React 数学试验网页
+  href: https://bear-resort.github.io/homomorphism-convergence/
+  repo: https://github.com/Bear-Resort/homomorphism-convergence
+  icon: /logos/default-bear.gif
+  category: sister

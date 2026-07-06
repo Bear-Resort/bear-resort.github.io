@@ -1,0 +1,19 @@
+<div class="topnav" style="text-align: center">
+  {% for item in site.data.nav %}
+    {% if forloop.index0 > 0 %}
+      {% unless item.type == 'icon' %}
+        |
+      {% endunless %}
+    {% endif %}
+    {% if item.type == 'icon' %}
+      <a href="{{ site.baseurl }}{{ item.href }}" id="{{ item.id }}"{% if item.external %} target="_blank" rel="noopener"{% endif %}>
+        <img src="{{ site.baseurl }}{{ item.icon }}" width="25" height="25" style="vertical-align: middle" alt="" />
+      </a>
+      &nbsp;
+    {% else %}
+      <a href="{% if item.external %}{{ item.href }}{% else %}{{ site.baseurl }}{{ item.href }}{% endif %}" id="{{ item.id }}"{% if item.external %} target="_blank" rel="noopener"{% endif %}>
+        <span class="eng">{{ item.title_eng }}</span><span class="chn">{{ item.title_chn }}</span>
+      </a>
+    {% endif %}
+  {% endfor %}
+</div>

@@ -1,0 +1,35 @@
+- id: apps
+  href: /apps/
+  type: icon
+  icon: /logos/default-bear.gif
+  title_eng: Apps
+  title_chn: 软件库
+- id: home
+  href: /index.html
+  title_eng: Bear Resort
+  title_chn: 小熊樂園
+- id: archive
+  href: /archive/
+  title_eng: Archive
+  title_chn: 归档
+- id: mathland
+  href: /mathland/
+  title_eng: Mathland
+  title_chn: 数学之境
+- id: legal
+  href: /legal/
+  title_eng: Legal
+  title_chn: 法务部
+- id: opportunities
+  href: /opportunities/
+  title_eng: Opportunities
+  title_chn: 机会
+- id: fans-only
+  href: /fans_only/
+  title_eng: Fans Only
+  title_chn: 粉丝专享
+- id: instagram
+  href: https://www.instagram.com/bear_resort/
+  external: true
+  title_eng: Instagram
+  title_chn: Instagram
