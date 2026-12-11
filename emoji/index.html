@@ -245,9 +245,29 @@ title-chn: '表情包'
     }
 
     @media (max-width: 720px) {
+      .emoji-book {
+        padding: 6px;
+      }
+
+      .emoji-title {
+        padding: 6px 10px 4px;
+        border-width: 2px;
+      }
+
+      .emoji-title h1 {
+        margin: 0;
+        font-size: 1.05rem;
+        line-height: 1.2;
+      }
+
+      .emoji-title p {
+        display: none;
+      }
+
       .emoji-body {
         grid-template-columns: 1fr;
-        grid-template-rows: minmax(120px, 34vh) minmax(0, 1fr);
+        grid-template-rows: minmax(96px, 28vh) minmax(0, 1fr);
+        border-width: 2px;
       }
 
       .deck-list-panel {
@@ -258,6 +278,8 @@ title-chn: '表情包'
         border-right: none;
         border-bottom: 2px dashed var(--dash-color);
         height: 100%;
+        padding: 8px;
+        gap: 8px;
       }
 
       .deck-row {
