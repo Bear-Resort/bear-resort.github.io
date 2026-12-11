@@ -1970,4 +1970,3 @@
     document.getElementById('lang')?.addEventListener('click', () => {
       setTimeout(syncLanguage, 0);
     });
-  </script>
