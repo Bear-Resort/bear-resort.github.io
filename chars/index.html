@@ -74,6 +74,7 @@ title-chn: '小熊樂園花名册'
       --theme-transition: background 0.45s ease, color 0.45s ease, border-color 0.45s ease,
         box-shadow 0.45s ease;
 
+      position: relative;
       width: 100%;
       height: 100%;
       margin: 0;
@@ -198,6 +199,83 @@ title-chn: '小熊樂園花名册'
       color: var(--ink-muted);
       line-height: 1.4;
       transition: color 0.45s ease;
+    }
+
+    .register-title .subtitle-trigger {
+      display: none;
+      margin: 6px auto 0;
+      padding: 4px 12px;
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      background: rgba(201, 162, 39, 0.12);
+      color: var(--ink-muted);
+      font: inherit;
+      font-size: 0.72rem;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.45s ease, border-color 0.45s ease;
+    }
+
+    .register-title .subtitle-trigger:hover,
+    .register-title .subtitle-trigger:focus-visible {
+      background: rgba(201, 162, 39, 0.22);
+      color: var(--ink);
+      outline: none;
+    }
+
+    .subtitle-dialog {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(16, 10, 4, 0.55);
+    }
+
+    .subtitle-dialog.open {
+      display: flex;
+    }
+
+    .subtitle-dialog-card {
+      width: min(420px, 100%);
+      max-height: min(70vh, 420px);
+      overflow: auto;
+      padding: 18px 18px 14px;
+      border: 3px solid var(--gold);
+      border-radius: 12px;
+      background: linear-gradient(180deg, var(--parchment) 0%, var(--parchment-dark) 100%);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      color: var(--ink);
+    }
+
+    .subtitle-dialog-card h2 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      text-align: center;
+      color: var(--ink);
+    }
+
+    .subtitle-dialog-card p {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    .subtitle-dialog-close {
+      display: block;
+      width: 100%;
+      padding: 8px 12px;
+      border: 2px solid var(--gold);
+      border-radius: 8px;
+      background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: bold;
+      cursor: pointer;
     }
 
     /* ── Category filters ── */
@@ -480,14 +558,13 @@ title-chn: '小熊樂園花名册'
     }
 
     .detail-portrait-wrap.animated {
+      position: relative;
       border-radius: 12px;
-      padding: 8px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: min(100%, clamp(220px, 90%, 380px));
-      aspect-ratio: 2 / 1;
-      min-height: 0;
+      padding: 0;
+      width: min(100%, 380px);
+      max-width: 100%;
+      /* Explicit height so Safari doesn't fall back to the GIF's square intrinsic size */
+      height: 150px;
       overflow: hidden;
       margin-left: auto;
       margin-right: auto;
@@ -518,6 +595,14 @@ title-chn: '小熊樂園花名册'
       background: linear-gradient(135deg, #b8f0d8 0%, #7ec8e3 100%);
     }
 
+    .detail-portrait-wrap.animated.portrait-daikon-taro {
+      background: linear-gradient(135deg, #e8d8f8 0%, #b8a0e0 100%);
+    }
+
+    .detail-portrait-wrap.animated.portrait-beallionare {
+      background: linear-gradient(135deg, #ffd0b0 0%, #f0a060 100%);
+    }
+
     .detail-portrait {
       width: clamp(100px, 18vh, 140px);
       height: clamp(100px, 18vh, 140px);
@@ -533,18 +618,24 @@ title-chn: '小熊樂園花名册'
     }
 
     .detail-portrait-wrap.animated .detail-portrait {
-      width: auto;
-      height: auto;
-      max-width: 100%;
-      max-height: 100%;
-      min-width: 0;
-      min-height: 0;
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      box-sizing: border-box;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
       object-fit: contain;
       object-position: center center;
       background: transparent;
-      border: none;
+      border: none !important;
       border-radius: 0;
       box-shadow: none;
+      display: block;
+      margin: 0;
     }
 
     .detail-portrait.placeholder {
@@ -584,6 +675,33 @@ title-chn: '小熊樂園花名册'
       border: 1px solid var(--gold);
       color: var(--ink);
       transition: var(--theme-transition);
+    }
+
+    .detail-emoji-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
+      color: var(--ink);
+      font-size: 0.65rem;
+      font-weight: bold;
+      line-height: 1.2;
+      text-decoration: none;
+      box-shadow: none;
+      transition: filter 0.15s ease, border-color 0.45s ease;
+    }
+
+    .detail-emoji-btn:hover {
+      filter: brightness(1.05);
+    }
+
+    .detail-emoji-btn .eng,
+    .detail-emoji-btn .chn {
+      color: inherit;
     }
 
     .detail-tag-icon {
@@ -662,18 +780,99 @@ title-chn: '小熊樂園花名册'
 
     /* ── Responsive ── */
     @media (max-width: 640px) {
+      .almanac-book {
+        padding: 6px;
+      }
+
+      .register-title {
+        padding: 8px 10px 6px;
+      }
+
+      .register-title h1 {
+        font-size: 1.05rem;
+      }
+
+      .register-title .subtitle {
+        display: none;
+      }
+
+      .register-title .subtitle-trigger {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+      }
+
       .almanac-body {
         grid-template-columns: 1fr;
-        grid-template-rows: minmax(0, 42%) minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
       }
 
       .char-grid-panel {
         border-right: none;
         border-bottom: 2px dashed var(--dash-color);
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 8px;
+        -webkit-overflow-scrolling: touch;
       }
 
       .char-grid {
-        grid-template-columns: repeat(3, 1fr);
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 8px;
+        width: max-content;
+        min-width: 100%;
+      }
+
+      .char-slot,
+      .coming-soon-slot {
+        flex: 0 0 80px;
+        width: 80px;
+        height: 80px;
+        aspect-ratio: 1;
+        padding: 0;
+      }
+
+      .char-slot.slot-static {
+        flex: 0 0 auto;
+        width: auto;
+        height: 80px;
+        aspect-ratio: 902 / 658;
+        padding: 0;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        overflow: hidden;
+      }
+
+      .char-slot.slot-static .slot-portrait {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center center;
+      }
+
+      .char-slot.slot-static.selected {
+        box-shadow: 0 0 0 2px var(--gold);
+      }
+
+      .char-slot.selected,
+      .char-slot.slot-static.selected {
+        transform: none;
+      }
+
+      .slot-badge {
+        width: 18px;
+        height: 18px;
+      }
+
+      .detail-portrait-wrap.animated {
+        width: 100%;
+        height: 130px;
       }
 
       .category-tab {
@@ -689,10 +888,14 @@ title-chn: '小熊樂園花名册'
         <span class="eng">Bear Resort Register</span>
         <span class="chn">小熊樂園花名册</span>
       </h1>
-      <p class="subtitle">
+      <p class="subtitle" id="registerSubtitle">
         <span class="eng">Upon its establishment, the Bear Resort has been the habitant of various creatures. Select an entry to read their record.</span>
         <span class="chn">自建立伊始，小熊樂園便是许多生灵的栖息之所。点选条目以查阅档案。</span>
       </p>
+      <button class="subtitle-trigger" type="button" id="subtitleTrigger" aria-haspopup="dialog" aria-controls="subtitleDialog">
+        <span class="eng">About this register</span>
+        <span class="chn">关于花名册</span>
+      </button>
     </header>
 
     <nav class="category-tabs" role="group" aria-label="Character filters">
@@ -731,6 +934,23 @@ title-chn: '小熊樂園花名册'
       <span class="eng">More members coming soon to the register.</span>
       <span class="chn">更多成员即将加入花名册。</span>
     </p>
+  </div>
+
+  <div class="subtitle-dialog" id="subtitleDialog" aria-hidden="true">
+    <div class="subtitle-dialog-card" role="dialog" aria-modal="true" aria-labelledby="subtitleDialogTitle">
+      <h2 id="subtitleDialogTitle">
+        <span class="eng">About this register</span>
+        <span class="chn">关于花名册</span>
+      </h2>
+      <p>
+        <span class="eng">Upon its establishment, the Bear Resort has been the habitant of various creatures. Select an entry to read their record.</span>
+        <span class="chn">自建立伊始，小熊樂園便是许多生灵的栖息之所。点选条目以查阅档案。</span>
+      </p>
+      <button class="subtitle-dialog-close" type="button" id="subtitleDialogClose">
+        <span class="eng">Close</span>
+        <span class="chn">关闭</span>
+      </button>
+    </div>
   </div>
 
   <script type="module" src="./main.js"></script>

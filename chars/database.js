@@ -8,6 +8,7 @@ export const CHARACTERS = [
         imageAnimated: 'beary/beary-animated.gif',
         slotStyle: 'static',
         tags: [{ eng: 'Head of Ursalinos', chn: '熊手党族长' }],
+        emojiDecks: ['s1'],
         bio: [
           {
             eng: 'Beary is a Brown bear (<a href="https://en.wikipedia.org/wiki/Brown_bear"><em>Ursus arctos</em></a>). He is a senior technician and associate professor in the BIAS (Bear Institute of Aeronautics and Space), where he serves as a joint faculty of pure mathematics and astrophysics. At the same time, he serves as the head of the Ursalinos.',
@@ -28,6 +29,7 @@ export const CHARACTERS = [
         imageAnimated: 'little-bear/little-bear-animated.gif',
         slotStyle: 'static',
         tags: [{ eng: 'Ursalinos', chn: '熊手党' }],
+        emojiDecks: ['s1', 's3'],
         bio: [
           {
             eng: 'Little Bear is a Brown bear (<a href="https://en.wikipedia.org/wiki/Brown_bear"><em>Ursus arctos</em></a>) cub. He is the son of Beary.',
@@ -51,6 +53,7 @@ export const CHARACTERS = [
           { eng: 'Administrator', chn: '管理员' },
           { eng: 'DP Department', chn: 'DP署' }
         ],
+        emojiDecks: ['s2'],
         bio: [
           {
             eng: 'Mathy is the founder of the Bear Resort. He primarily works with the logistics, developments, and technological stacks for the Resort.',
@@ -108,6 +111,7 @@ export const CHARACTERS = [
           { eng: 'Dual Identity', chn: '双重身份', dual: true },
           { eng: 'Ursalinos & Meowstars', chn: '熊手党 & 喵星人', dual: true },
         ],
+        emojiDecks: ['s4'],
         links: [
           {
             href: 'https://docs.google.com/forms/d/e/1FAIpQLSdzFX4EANLZvD9Y2l2mYN_56jX23oaFzY7fUjT8BAuToITpKQ/viewanalytics?usp=form_confirm',
@@ -135,6 +139,7 @@ export const CHARACTERS = [
         imageAnimated: 'tiger/tiger-animated.gif',
         slotStyle: 'static',
         tags: [{ eng: 'Head of Meowstars', chn: '喵星人族长' }],
+        emojiDecks: ['s5'],
         links: [
           {
             href: 'https://docs.google.com/forms/d/e/1FAIpQLSeSW_F1lZ-YPX4SVYt6Ryv5MRwZlF0ktrK1k7WABXoYVraSNQ/viewanalytics?usp=form_confirm',
@@ -182,6 +187,7 @@ export const CHARACTERS = [
         imageAnimated: 'a-yin/a-yin-animated.gif',
         slotStyle: 'static',
         tags: [{ eng: 'Ursalinos', chn: '熊手党' }],
+        emojiDecks: ['s6'],
         bio: [
           {
             eng: 'Ayin is an Asian Black Bear (<a href="https://en.wikipedia.org/wiki/Asian_black_bear"><em>Ursus thibetanus</em></a>) cub. His twin brother is Ayang.',
@@ -202,6 +208,7 @@ export const CHARACTERS = [
         imageAnimated: 'a-yang/a-yang-animated.gif',
         slotStyle: 'static',
         tags: [{ eng: 'Ursalinos', chn: '熊手党' }],
+        emojiDecks: ['s6'],
         bio: [
           {
             eng: 'Ayang is a Polar Bear (<a href="https://en.wikipedia.org/wiki/Polar_bear"><em>Ursus maritimus</em></a>) cub. His twin brother is Ayin.',
@@ -222,6 +229,7 @@ export const CHARACTERS = [
         imageAnimated: 'uncle-v/uncle-v-animated.gif',
         slotStyle: 'static',
         tags: [{ eng: 'Ursalinos Ambassador', chn: '熊手党大使' }],
+        emojiDecks: ['s7'],
         bio: [
           {
             eng: 'Uncle V is an Asian Black Bear (<a href="https://en.wikipedia.org/wiki/Asian_black_bear"><em>Ursus thibetanus</em></a>). He is the father of Ayin.',
@@ -242,6 +250,7 @@ export const CHARACTERS = [
         imageAnimated: 'daikon-taro/daikon-taro-animated.gif',
         slotStyle: 'static',
         tags: [{ eng: 'Ursalinos', chn: '熊手党' }],
+        emojiDecks: ['s8'],
         bio: [
           {
             eng: 'Daikon Taro is a wombat (<a href="https://en.wikipedia.org/wiki/Common_wombat"><em>Vombatus Ursinus</em></a>). He serves as a bus driver in the Bear Resort.',
@@ -265,6 +274,7 @@ export const CHARACTERS = [
           { eng: 'Dual Identity', chn: '双重身份', dual: true },
           { eng: 'Meowstars & Ursalinos', chn: '喵星人 & 熊手党', dual: true },
         ],
+        emojiDecks: ['s9'],
         bio: [
           {
             eng: 'Beallionare is a red panda (<a href="https://en.wikipedia.org/wiki/Red_panda"><em>Ailurus fulgens</em></a>). He is a very rich merchant in the Bear Resort.',

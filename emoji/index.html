@@ -6,6 +6,33 @@ title-chn: '表情包'
 
 <div class="emoji-page">
   <style>
+    #content:has(.emoji-page) {
+      position: fixed;
+      top: var(--register-top, 49px);
+      bottom: var(--register-bottom, 37px);
+      left: 3px;
+      right: 3px;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    #content:has(.emoji-page) > br,
+    #content:has(.emoji-page) #ttl {
+      display: none;
+    }
+
+    html:has(.emoji-page),
+    body:has(.emoji-page) {
+      overflow: hidden;
+      height: 100%;
+    }
+
+    body:has(.emoji-page) {
+      transition: background-color 0.45s ease, color 0.45s ease;
+    }
+
     .emoji-page {
       --leather-dark: #3d2817;
       --leather-mid: #5c3d1e;
@@ -23,6 +50,7 @@ title-chn: '表情包'
       --dash-color: rgba(139, 105, 20, 0.35);
       --theme-transition: background 0.45s ease, color 0.45s ease, border-color 0.45s ease;
 
+      box-sizing: border-box;
       width: 100%;
       height: 100%;
       margin: 0;
@@ -31,6 +59,12 @@ title-chn: '表情包'
       flex-direction: column;
       overflow: hidden;
       font-family: var(--font-family);
+    }
+
+    .emoji-page *,
+    .emoji-page *::before,
+    .emoji-page *::after {
+      box-sizing: border-box;
     }
 
     .night-theme .emoji-page {
@@ -226,7 +260,9 @@ title-chn: '表情包'
     }
 
     .deck-download-link {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       padding: 0.45rem 1.25rem;
       border-radius: 999px;
       background: linear-gradient(to bottom, var(--secondary-color) 0%, var(--secondary-light) 100%);
@@ -242,6 +278,56 @@ title-chn: '表情包'
 
     .deck-download-link:hover {
       filter: brightness(1.05);
+    }
+
+    .deck-char-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .deck-char-label {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .deck-char-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .deck-char-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
+      color: var(--ink);
+      border: 1px solid var(--gold);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .deck-char-link:hover {
+      filter: brightness(1.05);
+    }
+
+    .deck-char-link .eng,
+    .deck-char-link .chn {
+      color: inherit;
     }
 
     @media (max-width: 720px) {
@@ -266,24 +352,41 @@ title-chn: '表情包'
 
       .emoji-body {
         grid-template-columns: 1fr;
-        grid-template-rows: minmax(96px, 28vh) minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
         border-width: 2px;
       }
 
       .deck-list-panel {
         flex-direction: row;
         flex-wrap: nowrap;
+        align-items: center;
         overflow-x: auto;
         overflow-y: hidden;
         border-right: none;
         border-bottom: 2px dashed var(--dash-color);
-        height: 100%;
-        padding: 8px;
-        gap: 8px;
+        height: auto;
+        max-height: none;
+        padding: 6px;
+        gap: 6px;
       }
 
       .deck-row {
-        flex: 0 0 min(220px, 70vw);
+        flex: 0 0 auto;
+        width: auto;
+        padding: 3px;
+        border-width: 2px;
+        border-radius: 8px;
+      }
+
+      .deck-row.selected {
+        transform: none;
+      }
+
+      .deck-row img {
+        width: auto;
+        height: 50px;
+        max-height: 50px;
+        max-width: min(200px, 69vw);
       }
     }
   </style>

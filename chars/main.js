@@ -19,6 +19,48 @@ function syncLanguage() {
   applyLanguageVisibility(registerPage);
 }
 
+const subtitleTrigger = document.getElementById('subtitleTrigger');
+const subtitleDialog = document.getElementById('subtitleDialog');
+const subtitleDialogClose = document.getElementById('subtitleDialogClose');
+
+function openSubtitleDialog() {
+  if (!subtitleDialog) return;
+  subtitleDialog.classList.add('open');
+  subtitleDialog.setAttribute('aria-hidden', 'false');
+  syncLanguage();
+  subtitleDialogClose?.focus();
+}
+
+function closeSubtitleDialog() {
+  if (!subtitleDialog) return;
+  subtitleDialog.classList.remove('open');
+  subtitleDialog.setAttribute('aria-hidden', 'true');
+  subtitleTrigger?.focus();
+}
+
+registerPage?.addEventListener('click', (e) => {
+  const trigger = e.target.closest('#subtitleTrigger');
+  if (trigger) {
+    e.preventDefault();
+    openSubtitleDialog();
+    return;
+  }
+  if (e.target.closest('#subtitleDialogClose')) {
+    e.preventDefault();
+    closeSubtitleDialog();
+    return;
+  }
+  if (e.target === subtitleDialog) {
+    closeSubtitleDialog();
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && subtitleDialog?.classList.contains('open')) {
+    closeSubtitleDialog();
+  }
+});
+
 function categoryIcons(categories) {
   return [...new Set(categories.map((c) => FACTION_ICONS[c]).filter(Boolean))];
 }
@@ -115,6 +157,37 @@ function tagHtml(tag) {
   );
 }
 
+const EMOJI_DECK_LABELS = {
+  s1: { eng: 'Emoji · S1', chn: '表情包 · S1' },
+  s2: { eng: 'Emoji · S2', chn: '表情包 · S2' },
+  s3: { eng: 'Emoji · S3', chn: '表情包 · S3' },
+  s4: { eng: 'Emoji · S4', chn: '表情包 · S4' },
+  s5: { eng: 'Emoji · S5', chn: '表情包 · S5' },
+  s6: { eng: 'Emoji · S6', chn: '表情包 · S6' },
+  s7: { eng: 'Emoji · S7', chn: '表情包 · S7' },
+  s8: { eng: 'Emoji · S8', chn: '表情包 · S8' },
+  s9: { eng: 'Emoji · S9', chn: '表情包 · S9' },
+};
+
+function emojiLinksHtml(char) {
+  const decks = char.emojiDecks || [];
+  if (!decks.length) return '';
+  return decks
+    .map((id) => {
+      const label = EMOJI_DECK_LABELS[id] || {
+        eng: `Emoji · ${id}`,
+        chn: `表情包 · ${id}`,
+      };
+      return (
+        `<a class="detail-emoji-btn" href="/emoji/?deck=${encodeURIComponent(id)}">` +
+        `<span class="eng">${label.eng}</span>` +
+        `<span class="chn">${label.chn}</span>` +
+        `</a>`
+      );
+    })
+    .join('');
+}
+
 function visibleCharacters() {
   if (activeCategory === 'all') return CHARACTERS;
   return CHARACTERS.filter((c) => c.categories.includes(activeCategory));
@@ -177,6 +250,9 @@ function renderDetail(char) {
   }
 
   const tagsHtml = (char.tags || []).map((t) => tagHtml(t)).join('');
+  const emojiHtml = emojiLinksHtml(char);
+  const tagsRowHtml =
+    tagsHtml || emojiHtml ? `<div class="detail-tags">${tagsHtml}${emojiHtml}</div>` : '';
 
   const linksHtml = (char.links || [])
     .map(
@@ -209,7 +285,7 @@ function renderDetail(char) {
     '</span> <span class="chn">' +
     char.nameChn +
     '</span></h2>' +
-    (tagsHtml ? '<div class="detail-tags">' + tagsHtml + '</div>' : '') +
+    tagsRowHtml +
     (linksHtml ? '<div class="detail-links">' + linksHtml + '</div>' : '') +
     '<ul class="detail-bio">' +
     bioHtml +
@@ -228,10 +304,26 @@ function renderDetail(char) {
   syncLanguage();
 }
 
-function selectCharacter(id) {
+function selectCharacter(id, { syncUrl = true } = {}) {
   selectedId = id;
   updateGridSelection();
   renderDetail(getSelectedCharacter());
+  const slot = gridEl.querySelector(`.char-slot[data-id="${id}"]`);
+  slot?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+  if (syncUrl && id) {
+    const url = new URL(window.location.href);
+    url.searchParams.set('char', id);
+    window.history.replaceState({}, '', url);
+  }
+}
+
+function charIdFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const fromQuery = params.get('char');
+  if (fromQuery && CHARACTERS.some((c) => c.id === fromQuery)) return fromQuery;
+  const hash = window.location.hash.replace(/^#/, '');
+  if (hash && CHARACTERS.some((c) => c.id === hash)) return hash;
+  return null;
 }
 
 gridEl.addEventListener('click', (e) => {
@@ -260,5 +352,5 @@ document.querySelectorAll('.category-tab').forEach((tab) => {
 });
 
 renderGrid();
-selectCharacter('beary');
+selectCharacter(charIdFromUrl() ?? 'beary');
 syncLanguage();
